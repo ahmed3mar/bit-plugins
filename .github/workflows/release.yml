@@ -68,10 +68,16 @@ jobs:
           set -euo pipefail
           while read -r tag; do
             [[ -n "$tag" ]] || continue
+            assets=()
+            if [[ -d dist/"$tag" ]] && compgen -G "dist/$tag/*" >/dev/null; then
+              assets=(dist/"$tag"/*)
+            fi
             if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" dist/"$tag"/* --clobber
+              if [[ ${#assets[@]} -gt 0 ]]; then
+                gh release upload "$tag" "${assets[@]}" --clobber
+              fi
             else
-              gh release create "$tag" dist/"$tag"/* --title "${tag%-v*} ${tag##*-v}" --notes "${tag%-v*} plugin ${tag##*-v}"
+              gh release create "$tag" "${assets[@]}" --title "${tag%-v*} ${tag##*-v}" --notes "${tag%-v*} plugin ${tag##*-v}"
             fi
           done < dist/tags
 

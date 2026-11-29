@@ -1,0 +1,8 @@
+{
+  "name": "codemap",
+  "version": "0.0.1",
+  "description": "Map a repo as a clickable architecture diagram: modules, services, data stores and the main request flow",
+  "author": {
+    "name": "Ahmed M. Ammar"
+  }
+}
