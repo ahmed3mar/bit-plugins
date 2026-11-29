@@ -18,6 +18,7 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | Plugin | What it does | Platforms |
 | --- | --- | --- |
 | `assistant` | A virtual you: answers on Telegram and Slack, keeps todos, opens other agents for work | macOS, Linux |
+| `codemap` | Maps a repo as a clickable architecture diagram, with a tour of the main flow | All |
 | `db` | MySQL, Postgres and SQLite: browse schemas and run queries, read-only by default | macOS, Linux |
 | `github` | PRs waiting on your review, your PRs, the branch's PR and its checks | macOS, Linux |
 | `routines` | Prompts that run on a schedule: briefings, checks, reminders | macOS, Linux |
