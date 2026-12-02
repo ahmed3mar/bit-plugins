@@ -189,6 +189,23 @@ test_two_repos_and_subfolder() {
   pass "different remotes get different paths, a subfolder matches its repo"
 }
 
+# --- test 7: ssh and https forms share the key Bit and Bit Cloud use --------
+test_key_matches_cloud() {
+  local repo="$HOME/repo7" got
+  mkdir -p "$repo"
+  git -C "$repo" init -q
+  for remote in git@github.com:Marbit-io/App.git https://github.com/marbit-io/app/; do
+    git -C "$repo" remote remove origin 2>/dev/null
+    git -C "$repo" remote add origin "$remote"
+    got="$("$MEMORY_PATH_SH" "$repo")"
+    if [[ "$got" != "$HOME/.bit/memory/github.com-marbit-io-app/MEMORY.md" ]]; then
+      bad "key: $remote resolved to '$got'"
+      return
+    fi
+  done
+  pass "ssh and https remotes share one lowercased key"
+}
+
 # --- test 6: missing file is silent, exits 0 -------------------------------
 test_missing_file() {
   local repo="$HOME/repo6"
@@ -217,6 +234,7 @@ run_tmp_test test_cap
 run_tmp_test test_secrets
 run_tmp_test test_two_repos_and_subfolder
 run_tmp_test test_missing_file
+run_tmp_test test_key_matches_cloud
 
 if [[ "$fail" -ne 0 ]]; then
   echo "some tests failed"

@@ -29,9 +29,11 @@ Off by default. Enable it per project in Settings → Plugins, or in the project
 - The hook drops lines that look like secrets (passwords, tokens, API keys, private key headers, cloud/VCS tokens, long base64/hex blobs) before injecting anything.
 - It injects at most once per thread (tracked by a session marker) and never fails the prompt — on any error, or when the file is missing or empty, it exits quietly with no output.
 
-## Bit Cloud
+## Bit Cloud and Bit
 
-The skill and both commands load on a Bit Cloud worker, and `/remember`/`/memory` work there too. But `~/.bit/memory` lives on the worker's disk, which doesn't outlive the task — nothing written during a Bit Cloud run is there for the next one. Syncing project memory through Bit Cloud is a follow-up idea, not built here.
+- Signed in to Bit Cloud, `/remember` saves through `bit cloud memory add --project .`: the cloud dedupes it, gives it to this project's cloud agents, and `bit` sync writes the cloud copy to `CLOUD.md` next to `MEMORY.md`. The hook injects both files.
+- Inside Bit itself the hook does nothing (`BIT_HOOK` is set): Bit core already puts `MEMORY.md` and `CLOUD.md` in the system prompt. The hook is for Claude Code.
+- The key is lowercased, so `git@github.com:Org/Repo.git` and `https://github.com/org/repo` share one file, the same key Bit and Bit Cloud use.
 
 ## Testing
 

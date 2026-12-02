@@ -6,6 +6,9 @@
 set -u
 
 main() {
+  # Bit core injects MEMORY.md and CLOUD.md itself; this hook is for Claude Code.
+  [[ -n "${BIT_HOOK:-}" ]] && exit 0
+
   local input
   input="$(cat 2>/dev/null)" || exit 0
 
@@ -49,10 +52,11 @@ main() {
 
   local mem_path
   mem_path="$("$script_dir/memory-path.sh" "$cwd" 2>/dev/null)" || exit 0
-  [[ -z "$mem_path" || ! -s "$mem_path" ]] && exit 0
+  [[ -z "$mem_path" ]] && exit 0
 
+  # CLOUD.md, next to MEMORY.md, is the Bit Cloud copy written by `bit` sync.
   local raw
-  raw="$(cat "$mem_path" 2>/dev/null)" || exit 0
+  raw="$(cat "$mem_path" "$(dirname "$mem_path")/CLOUD.md" 2>/dev/null)"
   [[ -z "$raw" ]] && exit 0
 
   # Drop lines that look like secrets.

@@ -2,16 +2,17 @@
 # Prints ~/.bit/memory/<project key>/MEMORY.md for a directory (default: $PWD).
 #
 # The key comes from the repo's git remote "origin", normalized: strip the
-# scheme, the "user@" part and a trailing ".git", turn ":" and "/" into "-",
-# and keep only [A-Za-z0-9._-]. With no remote, the key is the git toplevel
-# path (or the given directory), sanitized the same way. This gives the same
-# key from any subfolder of a repo, and the commands and the hook both call
-# this script so they never disagree.
+# scheme, the "user@" part, a trailing "/" and ".git", lowercase, and turn
+# every character outside [a-z0-9._-] into "-" (so ":" and "/" become "-").
+# With no remote, the key is the git toplevel path (or the given directory),
+# sanitized the same way. This gives the same key from any subfolder of a
+# repo, and the commands and the hook both call this script so they never
+# disagree. Bit core and Bit Cloud compute the same key.
 set -u
 
 sanitize() {
-  # Replace every character outside [A-Za-z0-9._-] with "-".
-  printf '%s' "$1" | tr -c 'A-Za-z0-9._-' '-'
+  # Lowercase, then replace every character outside [a-z0-9._-] with "-".
+  printf '%s' "$1" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9._-' '-'
 }
 
 target_dir="${1:-$PWD}"
@@ -32,11 +33,13 @@ if [[ -n "$remote" ]]; then
   key="$remote"
   key="${key#*://}"   # strip scheme, e.g. https://
   key="${key#*@}"     # strip a leading user@ (ssh form, or https://user@host)
+  key="${key%/}"      # strip a trailing /
   key="${key%.git}"   # strip a trailing .git
 else
   key="${git_top:-$target_dir}"
 fi
 
 key="$(sanitize "$key")"
+while [[ "$key" == -* ]]; do key="${key#-}"; done   # a path key starts with "/": no leading "-", as Bit
 
 printf '%s/.bit/memory/%s/MEMORY.md\n' "$HOME" "$key"
