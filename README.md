@@ -24,6 +24,7 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | `routines` | Prompts that run on a schedule: briefings, checks, reminders | macOS, Linux |
 | `security` | Network capture and security tools | macOS, Linux |
 | `simulator` | iOS Simulator and Android emulator: see, tap, type, install, launch, logs | macOS |
+| `usage` | Tokens and API-price cost by day, project, model and thread, from local sessions | macOS, Linux |
 | `worker` | This machine as a worker of a cloud org | macOS, Linux |
 
 The catalog, [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json), lists the plugins released so far.
