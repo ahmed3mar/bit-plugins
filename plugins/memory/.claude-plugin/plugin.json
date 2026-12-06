@@ -1,0 +1,8 @@
+{
+  "name": "memory",
+  "version": "0.0.1",
+  "description": "Per-project lessons that carry across threads: /remember a fact, and every new thread starts knowing it",
+  "author": {
+    "name": "Ahmed M. Ammar"
+  }
+}

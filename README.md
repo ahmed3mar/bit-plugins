@@ -21,6 +21,7 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | `codemap` | Maps a repo as a clickable architecture diagram, with a tour of the main flow | All |
 | `db` | MySQL, Postgres and SQLite: browse schemas and run queries, read-only by default | macOS, Linux |
 | `github` | PRs waiting on your review, your PRs, the branch's PR and its checks | macOS, Linux |
+| `memory` | Lessons per project that carry across threads | All |
 | `routines` | Prompts that run on a schedule: briefings, checks, reminders | macOS, Linux |
 | `security` | Network capture and security tools | macOS, Linux |
 | `simulator` | iOS Simulator and Android emulator: see, tap, type, install, launch, logs | macOS |

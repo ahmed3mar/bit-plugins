@@ -60,6 +60,16 @@
       }
     },
     {
+      "name": "memory",
+      "source": "memory",
+      "description": "Per-project lessons that carry across threads: /remember a fact, and every new thread starts knowing it",
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    },
+    {
       "name": "routines",
       "source": "routines",
       "description": "Prompts that run on a schedule: briefings, checks, reminders; in a thread of their own or the assistant's chat",
