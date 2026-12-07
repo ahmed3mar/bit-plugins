@@ -1,0 +1,8 @@
+{
+  "name": "council",
+  "version": "0.0.1",
+  "description": "Ask several models the same question and compare their answers, with a synthesis",
+  "author": {
+    "name": "Ahmed M. Ammar"
+  }
+}
