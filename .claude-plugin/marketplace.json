@@ -100,6 +100,20 @@
       }
     },
     {
+      "name": "security-guidance",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official",
+        "path": "plugins/security-guidance"
+      },
+      "description": "Anthropic's security review: warns on risky edits (injection, XSS, SSRF, weak crypto, secrets) and reviews diffs and commits with a model. Needs python3 and pip-installs the Claude Agent SDK on first session start. The model review sends diffs to Anthropic's API.",
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    },
+    {
       "name": "simulator",
       "source": "simulator",
       "description": "iOS Simulator and Android emulator: see, tap, type, install, launch, logs",
