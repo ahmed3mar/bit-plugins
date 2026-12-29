@@ -18,7 +18,7 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | Plugin | What it does | Platforms |
 | --- | --- | --- |
 | `assistant` | A virtual you: answers on Telegram and Slack, keeps todos, opens other agents for work | macOS, Linux |
-| `cc-safety-net` | Third party ([kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net)): blocks destructive commands and secret access before they run. Needs Node 22+ (without Node nothing is blocked); a repo can commit its own rules in `.cc-safety-net/` | All |
+| `cc-safety-net` | Third party ([kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net)): blocks destructive commands and secret access before they run. Needs Node 22+ (without Node nothing is blocked); a repo can commit its own rules in `.cc-safety-net/`. Keeps a [local log](#cc-safety-net-local-log) of commands | All |
 | `codemap` | Maps a repo as a clickable architecture diagram, with a tour of the main flow | All |
 | `council` | Ask several models one question and compare their answers | All |
 | `db` | MySQL, Postgres and SQLite: browse schemas and run queries, read-only by default | macOS, Linux |
@@ -32,6 +32,10 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | `worker` | This machine as a worker of a cloud org | macOS, Linux |
 
 The catalog, [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json), lists the plugins released so far.
+
+## cc-safety-net local log
+
+By default `cc-safety-net` logs the commands it allows and blocks, and details of sensitive-path denials, on your machine under `~/.cc-safety-net/logs/`, and keeps them for 30 days. It redacts secrets by pattern, so treat the logs as sensitive. Set `CC_SAFETY_NET_AUDIT_SCOPE=blocked` to leave out allowed commands; denials are still logged.
 
 ## Layout
 
