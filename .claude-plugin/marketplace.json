@@ -30,6 +30,20 @@
       }
     },
     {
+      "name": "cc-safety-net",
+      "source": {
+        "source": "github",
+        "repo": "kenryu42/cc-safety-net",
+        "sha": "20f3dae871e00a1a30f405a7f502adeafef8190d"
+      },
+      "description": "cc-safety-net (third party): blocks destructive commands (git reset --hard, force push, rm -rf) and reads of secrets before they run, at no model cost. Keeps a local log of allowed and blocked commands (~/.cc-safety-net/logs/, 30 days by default). Needs Node 22+.",
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    },
+    {
       "name": "codemap",
       "source": "codemap",
       "description": "Maps a repo as a clickable architecture diagram, with a tour of the main flow",

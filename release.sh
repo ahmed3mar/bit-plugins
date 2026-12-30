@@ -11,7 +11,9 @@
 # "binaries" rewrite are skipped, but its public files are still copied
 # and its tag still recorded, so its version is tracked like any other's.
 # Then .claude-plugin/marketplace.json is written from the source's, for
-# the plugins here. The tags to publish are printed into dist/tags.
+# the plugins here, and its external ones (a "source" that isn't a folder:
+# third party, never built), as they are. The tags to publish are printed
+# into dist/tags.
 # FORCE=1 builds those released already too.
 set -euo pipefail
 
@@ -25,7 +27,7 @@ mkdir -p "$dist" "$here/plugins"
 
 names=("$@")
 if [[ ${#names[@]} -eq 0 ]]; then
-  names=($(jq -r '.plugins[].name' "$src/.claude-plugin/marketplace.json"))
+  names=($(jq -r '.plugins[] | select(.source | type == "string") | .name' "$src/.claude-plugin/marketplace.json"))
 fi
 
 released() { gh release view "$1" -R "$repo" >/dev/null 2>&1; }
@@ -72,7 +74,7 @@ for name in "${names[@]}"; do
   echo "$name: built $tag"
 done
 
-# The catalog: the source's entries for the plugins here.
+# The catalog: the source's entries for the plugins here, and the external ones.
 present=$(ls "$here/plugins" | jq -R . | jq -s .)
-jq --argjson present "$present" '.plugins |= map(select(.name as $n | $present | index($n)))' \
+jq --argjson present "$present" '.plugins |= map(select((.source | type != "string") or (.name as $n | $present | index($n))))' \
   "$src/.claude-plugin/marketplace.json" > "$here/.claude-plugin/marketplace.json"
