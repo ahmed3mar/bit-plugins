@@ -23,6 +23,7 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | `council` | Ask several models one question and compare their answers | All |
 | `db` | MySQL, Postgres and SQLite: browse schemas and run queries, read-only by default | macOS, Linux |
 | `github` | PRs waiting on your review, your PRs, the branch's PR and its checks | macOS, Linux |
+| `impeccable` | Third party ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0): a design skill, 5 agents and UI checks after edits. Its hooks run a [native program](#impeccable-hooks) downloaded on first use | All |
 | `memory` | Lessons per project that carry across threads | All |
 | `routines` | Prompts that run on a schedule: briefings, checks, reminders | macOS, Linux |
 | `security` | Network capture and security tools | macOS, Linux |
@@ -36,6 +37,24 @@ The catalog, [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json),
 ## cc-safety-net local log
 
 By default `cc-safety-net` logs the commands it allows and blocks, and details of sensitive-path denials, on your machine under `~/.cc-safety-net/logs/`, and keeps them for 30 days. It redacts secrets by pattern, so treat the logs as sensitive. Set `CC_SAFETY_NET_AUDIT_SCOPE=blocked` to leave out allowed commands; denials are still logged.
+
+## impeccable hooks
+
+`impeccable` is installed from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) at a pinned commit, under Apache-2.0: see its [LICENSE](https://github.com/pbakaus/impeccable/blob/37401fe01e8af5734bf6d8707a59c08f4ee0f909/LICENSE) and [NOTICE.md](https://github.com/pbakaus/impeccable/blob/37401fe01e8af5734bf6d8707a59c08f4ee0f909/NOTICE.md).
+
+It has three hooks, and each runs the plugin's launcher, which runs a native program (about 30 MB):
+
+| Hook | When | Limit |
+| --- | --- | --- |
+| SessionStart | a thread starts | 5 s |
+| PostToolUse (`Edit`, `Write`) | after an edit: checks the file and tells the model what it found | 5 s |
+| Stop | a turn ends: a deeper check of the UI files edited | 30 s |
+
+- **Download.** If the program isn't there yet, the launcher downloads it from the project's GitHub releases to `~/.impeccable/bin/`, and checks it against a SHA-256 listed in the plugin. With it there, the hooks use no network.
+- **Files.** The hooks keep state in `~/.impeccable/` and in the project's `.impeccable/`, and add that folder's cache files to the project's `.git/info/exclude`.
+- **Offline.** A refused connection fails at once. On a network that hangs, until the program is there, a thread's start and each edit wait 5 s and each turn's end waits 30 s. To avoid that, fetch it beforehand with `sh ~/.bit/plugins/impeccable/skills/impeccable/scripts/impeccable engine-probe`, or uninstall the plugin.
+- **The skill's own network use** is separate from the hooks': a daily update check, and a design catalog with anonymous telemetry that it asks about first. `IMPECCABLE_NO_UPDATE_CHECK=1` stops the check, `DO_NOT_TRACK=1` the telemetry, and `IMPECCABLE_OFFLINE=1` the skill's fetches, though not the program's download. Some commands, such as `live` and `generate`, use the network too: see upstream's [privacy page](https://impeccable.style/privacy).
+- **Not yet in Bit.** The Stop check's findings don't reach the model, and edits made with `MultiEdit` or `ApplyPatch` aren't checked.
 
 ## Layout
 

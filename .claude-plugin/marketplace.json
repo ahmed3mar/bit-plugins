@@ -94,6 +94,21 @@
       }
     },
     {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable",
+        "path": "plugin",
+        "sha": "37401fe01e8af5734bf6d8707a59c08f4ee0f909"
+      },
+      "description": "Impeccable (third party): a design skill (/impeccable), 5 agents and UI checks after edits. Its hooks run a native program (about 30 MB), downloaded from its GitHub releases on first use.",
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    },
+    {
       "name": "routines",
       "source": "routines",
       "description": "Prompts that run on a schedule: briefings, checks, reminders; in a thread of their own or the assistant's chat",
