@@ -23,7 +23,7 @@ Or in the desktop app: Settings → Plugins → Browse. `bit plugin install` sho
 | `council` | Ask several models one question and compare their answers | All |
 | `db` | MySQL, Postgres and SQLite: browse schemas and run queries, read-only by default | macOS, Linux |
 | `github` | PRs waiting on your review, your PRs, the branch's PR and its checks | macOS, Linux |
-| `impeccable` | Third party ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0): a design skill, 5 agents and UI checks after edits. Its hooks run a [native program](#impeccable-hooks) downloaded on first use | All |
+| `impeccable` | Third party ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0): a design skill, 5 agents and UI checks after edits. Its hooks run a [native program](#impeccable-hooks) downloaded on first use | macOS, Linux |
 | `memory` | Lessons per project that carry across threads | All |
 | `routines` | Prompts that run on a schedule: briefings, checks, reminders | macOS, Linux |
 | `security` | Network capture and security tools | macOS, Linux |
@@ -50,8 +50,18 @@ It has three hooks, and each runs the plugin's launcher, which runs a native pro
 | PostToolUse (`Edit`, `Write`) | after an edit: checks the file and tells the model what it found | 5 s |
 | Stop | a turn ends: a deeper check of the UI files edited | 30 s |
 
-- **Download.** If the program isn't there yet, the launcher downloads it from the project's GitHub releases to `~/.impeccable/bin/`, and checks it against a SHA-256 listed in the plugin. With it there, the hooks use no network.
-- **Files.** The hooks keep state in `~/.impeccable/` and in the project's `.impeccable/`, and add that folder's cache files to the project's `.git/info/exclude`.
+- **Which program runs.** The launcher takes the first of these:
+  1. the file `IMPECCABLE_BIN` names, not checked;
+  2. `bin/<os>-<arch>/impeccable` beside the launcher in the plugin, version check only;
+  3. `~/.impeccable/bin/impeccable`, version check only;
+  4. `~/.impeccable/bin/0.1.58/impeccable` (under `IMPECCABLE_HOME` if set), the copy it downloaded, checked against a SHA-256 listed in the plugin;
+  5. an `impeccable` on `PATH` that answers as an Impeccable engine, of any version;
+  6. otherwise it downloads 4 from the project's GitHub releases.
+
+  So the SHA-256 covers only the downloaded program and its versioned copy (not re-hashed while its `.verified` stamp matches).
+- **Network.** With the program there, the hooks use no network unless you've signed in to Impeccable. Then a thread's start asks `api.impeccable.style` which How we build lines are on for the repository, sending your token and a hash that identifies the repository.
+- **Platforms.** Tested on Linux only; macOS is untested. Windows isn't supported for now: Bit runs hooks with `sh -c` and ignores the plugin's Windows command.
+- **Reads and writes.** The hooks read the edited UI files, the stylesheets they use, and the project's design, config and build documents (`DESIGN.md`, `PRODUCT.md`, `.impeccable/` and the like). They write state in `~/.impeccable/` and the project's `.impeccable/`, and add the cache files to `.git/info/exclude`. A project's own `.impeccable/config.json` can turn on an audit log at any path you can write (`hook.auditLog`).
 - **Offline.** A refused connection fails at once. On a network that hangs, until the program is there, a thread's start and each edit wait 5 s and each turn's end waits 30 s. To avoid that, fetch it beforehand with `sh ~/.bit/plugins/impeccable/skills/impeccable/scripts/impeccable engine-probe`, or uninstall the plugin.
 - **The skill's own network use** is separate from the hooks': a daily update check, and a design catalog with anonymous telemetry that it asks about first. `IMPECCABLE_NO_UPDATE_CHECK=1` stops the check, `DO_NOT_TRACK=1` the telemetry, and `IMPECCABLE_OFFLINE=1` the skill's fetches, though not the program's download. Some commands, such as `live` and `generate`, use the network too: see upstream's [privacy page](https://impeccable.style/privacy).
 - **Not yet in Bit.** The Stop check's findings don't reach the model, and edits made with `MultiEdit` or `ApplyPatch` aren't checked.
